@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VELORA | Product Details</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0d0d0d;
+            --card: #191919;
+        }
+
+        body {
+            background: var(--dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .navbar {
+            background: #080808;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 17px 0;
+        }
+
+        .navbar-brand {
+            color: var(--gold) !important;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        .gold-btn {
+            background: var(--gold);
+            color: #000;
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .gold-btn:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .outline-btn {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .outline-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .breadcrumb-text {
+            color: #999;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .breadcrumb-text span {
+            color: var(--gold);
+        }
+
+        .details-card {
+            background: var(--card);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 35px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-container {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 15px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 440px;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .no-image {
+            width: 100%;
+            height: 440px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            background: #111;
+            border-radius: 5px;
+        }
+
+        .category {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .price {
+            color: var(--gold);
+            font-size: 34px;
+            font-weight: 600;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 2px;
+            background: var(--gold);
+            margin: 22px 0;
+        }
+
+        .description-title {
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .description {
+            color: #bbbbbb;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .product-label {
+            color: #999;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .feature-box {
+            background: #111;
+            border: 1px solid #333;
+            padding: 15px;
+            border-radius: 5px;
+            color: #bbb;
+            font-size: 12px;
+        }
+
+        .feature-box span {
+            color: var(--gold);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        footer {
+            background: #080808;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            text-align: center;
+            padding: 25px 10px;
+            color: #888;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-top: 60px;
+        }
+
+        footer h4 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold);
+            letter-spacing: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .details-card {
+                padding: 20px;
+            }
+
+            .product-name {
+                font-size: 36px;
+            }
+
+            .product-image,
+            .no-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand" th:href="@{/}">
+            VELORA
+        </a>
+
+        <a th:href="@{/shop}" class="outline-btn">
+            ← BACK TO SHOP
+        </a>
+
+    </div>
+</nav>
+
+<!-- PRODUCT DETAILS -->
+<div class="container py-5">
+
+    <p class="breadcrumb-text mb-4">
+        HOME / SHOP / <span>PRODUCT DETAILS</span>
+    </p>
+
+    <div class="details-card">
+
+        <div class="row g-5 align-items-center">
+
+            <!-- PRODUCT IMAGE -->
+            <div class="col-lg-6">
+
+                <div class="image-container">
+
+                    <img th:if="${product.imageName != null and !product.imageName.isEmpty()}"
+                         th:src="@{/uploads/{image}(image=${product.imageName})}"
+                         class="product-image"
+                         alt="Product Image">
+
+                    <div th:unless="${product.imageName != null and !product.imageName.isEmpty()}"
+                         class="no-image">
+
+                        NO IMAGE AVAILABLE
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCT INFORMATION -->
+            <div class="col-lg-6">
+
+                <p class="category"
+                   th:text="${product.category}">
+                </p>
+
+                <h1 class="product-name mb-3"
+                    th:text="${product.name}">
+                </h1>
+
+                <p class="product-label">
+                    VELORA COLLECTION
+                </p>
+
+                <p class="price mb-3">
+                    ₹<span th:text="${product.price}"></span>
+                </p>
+
+                <div class="gold-line"></div>
+
+                <h4 class="description-title">
+                    Product Description
+                </h4>
+
+                <p class="description"
+                   th:text="${product.description != null ? product.description : 'No description available.'}">
+                </p>
+
+                <!-- FEATURES -->
+                <div class="row g-3 mt-3">
+
+                    <div class="col-6">
+                        <div class="feature-box">
+                            <span>✦ QUALITY</span>
+                            Carefully Selected
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="feature-box">
+                            <span>✦ SERVICE</span>
+                            Customer Support
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="d-flex gap-3 flex-wrap mt-4">
+
+                    <a th:href="@{/shop}"
+                       class="gold-btn">
+
+                        CONTINUE SHOPPING
+
+                    </a>
+
+                    <a th:href="@{/cart}"
+                       class="outline-btn">
+
+                        VIEW MY CART
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    <h4>VELORA</h4>
+
+    <p class="mb-1">YOUR WORLD. YOUR CHOICES.</p>
+
+    <p class="mb-0">
+        © 2026 VELORA. ALL RIGHTS RESERVED.
+    </p>
+
+</footer>
+
+</body>
+</html>

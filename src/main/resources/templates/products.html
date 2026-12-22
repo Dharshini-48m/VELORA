@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VELORA | Product Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0d0d0d;
+            --card: #191919;
+        }
+
+        body {
+            background: var(--dark);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #080808;
+            border-bottom: 1px solid rgba(212,175,55,0.3);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: var(--gold) !important;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #111;
+            border: 1px solid var(--gold);
+            border-radius: 25px;
+            padding: 9px 20px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-gold:hover {
+            background: #fff;
+            border-color: #fff;
+            color: #111;
+        }
+
+        .main-container {
+            max-width: 1250px;
+            margin: 50px auto;
+        }
+
+        .page-title {
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 43px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .product-card {
+            background: var(--card);
+            padding: 25px;
+            border: 1px solid rgba(212,175,55,0.3);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .table {
+            color: #ddd;
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #29230f;
+            color: var(--gold);
+            border-bottom: 1px solid var(--gold);
+            padding: 16px 12px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            background: #191919;
+            color: #ddd;
+            border-color: #333;
+            padding: 14px 12px;
+            font-size: 13px;
+        }
+
+        .table-hover tbody tr:hover td {
+            background: #242016;
+            color: #fff;
+        }
+
+        .product-image {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 9px;
+            border: 1px solid rgba(212,175,55,0.4);
+            background: #101010;
+        }
+
+        .no-image {
+            display: inline-flex;
+            width: 70px;
+            height: 70px;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #666;
+            border-radius: 9px;
+            color: #888;
+            font-size: 11px;
+        }
+
+        .product-name {
+            color: var(--gold) !important;
+            font-weight: 600;
+        }
+
+        .price {
+            color: var(--gold) !important;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .description-cell {
+            min-width: 180px;
+            max-width: 250px;
+            white-space: normal;
+            line-height: 1.6;
+        }
+
+        .btn-edit {
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .btn-edit:hover {
+            background: var(--gold);
+            color: #111;
+        }
+
+        .btn-delete {
+            background: transparent;
+            color: #ff7777;
+            border: 1px solid #ff7777;
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 12px;
+        }
+
+        .btn-delete:hover {
+            background: #dc3545;
+            color: #fff;
+            border-color: #dc3545;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 65px 20px;
+            color: #999;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .back-link {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #fff;
+        }
+
+        footer {
+            background: #080808;
+            border-top: 1px solid rgba(212,175,55,0.2);
+            color: #888;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+            font-size: 13px;
+        }
+
+        @media(max-width:576px) {
+            .main-container {
+                margin: 30px 12px;
+            }
+
+            .page-title {
+                font-size: 35px;
+            }
+
+            .product-card {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/admin/dashboard}">
+            ♛ VELORA ADMIN
+        </a>
+
+        <a class="btn-gold btn-sm" th:href="@{/admin/products/add}">
+            + Add Product
+        </a>
+    </div>
+</nav>
+
+<div class="container main-container">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+        <div>
+            <p style="color:#d4af37; letter-spacing:3px; font-size:11px;">
+                INVENTORY CONTROL
+            </p>
+
+            <h2 class="page-title">Product Management</h2>
+
+            <p class="subtitle">
+                View and manage your VELORA products.
+            </p>
+        </div>
+
+        <a th:href="@{/admin/products/add}" class="btn-gold">
+            + Add New Product
+        </a>
+
+    </div>
+
+    <div class="product-card">
+
+        <!-- Empty Products -->
+        <div th:if="${#lists.isEmpty(products)}" class="empty-message">
+
+            <div class="empty-icon">♛</div>
+
+            <h4 style="color:#d4af37; font-family:'Cormorant Garamond',serif;">
+                No Products Found
+            </h4>
+
+            <p>
+                Start building your collection by adding your first product.
+            </p>
+
+            <a th:href="@{/admin/products/add}"
+               class="btn-gold mt-3 d-inline-block">
+                + Add Your First Product
+            </a>
+
+        </div>
+
+        <!-- Product Table -->
+        <div th:unless="${#lists.isEmpty(products)}" class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="product : ${products}">
+
+                        <td th:text="${product.id}"></td>
+
+                        <td>
+                            <img th:if="${product.imageName != null and !product.imageName.isEmpty()}"
+                                 th:src="@{/uploads/{image}(image=${product.imageName})}"
+                                 class="product-image"
+                                 alt="Product Image">
+
+                            <span th:unless="${product.imageName != null and !product.imageName.isEmpty()}"
+                                  class="no-image">
+                                No Image
+                            </span>
+                        </td>
+
+                        <td class="product-name"
+                            th:text="${product.name}">
+                        </td>
+
+                        <td th:text="${product.category}"></td>
+
+                        <td class="price">
+                            ₹<span th:text="${product.price}"></span>
+                        </td>
+
+                        <td class="description-cell"
+                            th:text="${product.description}">
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <a th:href="@{/admin/products/edit/{id}(id=${product.id})}"
+                                   class="btn-edit">
+                                    Edit
+                                </a>
+
+                                <form th:action="@{/admin/products/delete/{id}(id=${product.id})}"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to delete this product?')">
+
+                                    <button type="submit" class="btn-delete">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+        <a th:href="@{/admin/dashboard}" class="back-link">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 VELORA. All Rights Reserved.
+
+    <div style="color:#d4af37; letter-spacing:2px; margin-top:5px;">
+        YOUR WORLD. YOUR CHOICES.
+    </div>
+</footer>
+
+</body>
+</html>

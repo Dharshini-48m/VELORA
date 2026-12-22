@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VELORA | Order Details</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0d0d0d;
+            --card: #191919;
+        }
+
+        body {
+            background: var(--dark);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .navbar {
+            background: #080808;
+            border-bottom: 1px solid rgba(212,175,55,0.3);
+            padding: 16px 0;
+        }
+
+        .navbar-brand {
+            color: var(--gold) !important;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #111;
+            border: none;
+            border-radius: 25px;
+            padding: 9px 20px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-gold:hover {
+            background: #fff;
+            color: #111;
+        }
+
+        .btn-outline-gold {
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 25px;
+        }
+
+        .btn-outline-gold:hover {
+            background: var(--gold);
+            color: #111;
+        }
+
+        .page-title {
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 700;
+        }
+
+        .detail-card {
+            background: var(--card);
+            border: 1px solid rgba(212,175,55,0.25);
+            border-radius: 15px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .section-title {
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 29px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .info-label {
+            color: #999;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 7px;
+        }
+
+        .info-value {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        .highlight {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .product-image {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            background: #252525;
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: 9px;
+            padding: 4px;
+        }
+
+        .table {
+            color: #ddd;
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #101010;
+            color: var(--gold);
+            border-bottom: 1px solid rgba(212,175,55,0.3);
+            padding: 15px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            background: var(--card);
+            color: #ddd;
+            border-color: #333;
+            padding: 15px;
+            font-size: 13px;
+        }
+
+        .table-hover tbody tr:hover td {
+            background: #242424;
+        }
+
+        .form-label {
+            color: #ccc;
+            font-size: 13px;
+        }
+
+        .form-select {
+            background-color: #101010;
+            color: #fff;
+            border: 1px solid rgba(212,175,55,0.4);
+            padding: 12px;
+        }
+
+        .form-select:focus {
+            background-color: #101010;
+            color: #fff;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 0.2rem rgba(212,175,55,0.15);
+        }
+
+        .form-select option {
+            background: #191919;
+            color: #fff;
+        }
+
+        .status-badge {
+            background: rgba(212,175,55,0.15);
+            color: var(--gold);
+            border: 1px solid rgba(212,175,55,0.3);
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .btn-update {
+            background: var(--gold);
+            color: #111;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-update:hover {
+            background: #fff;
+        }
+
+        footer {
+            background: #080808;
+            border-top: 1px solid rgba(212,175,55,0.2);
+            color: #888;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 13px;
+        }
+
+        @media(max-width:576px) {
+            .page-title {
+                font-size: 34px;
+            }
+
+            .detail-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="container">
+
+        <a class="navbar-brand" th:href="@{/admin/dashboard}">
+            ♛ VELORA ADMIN
+        </a>
+
+        <a th:href="@{/admin/orders}"
+           class="btn btn-outline-gold btn-sm">
+            Back to Orders
+        </a>
+
+    </div>
+</nav>
+
+<div class="container py-5">
+
+    <h2 class="page-title mb-4">
+        Order Details
+    </h2>
+
+    <!-- Order Information -->
+    <div class="detail-card">
+
+        <h4 class="section-title">
+            Order Information
+        </h4>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <p class="info-label">ORDER ID</p>
+                <div class="info-value highlight"
+                     th:text="'#' + ${order.id}">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <p class="info-label">CUSTOMER NAME</p>
+                <div class="info-value"
+                     th:text="${order.customerName}">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <p class="info-label">EMAIL ADDRESS</p>
+                <div class="info-value"
+                     th:text="${order.customerEmail}">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <p class="info-label">PHONE NUMBER</p>
+                <div class="info-value"
+                     th:text="${order.phone}">
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <p class="info-label">DELIVERY ADDRESS</p>
+                <div class="info-value"
+                     th:text="${order.address}">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <p class="info-label">ORDER DATE</p>
+                <div class="info-value"
+                     th:text="${order.orderDate}">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <p class="info-label">TOTAL AMOUNT</p>
+                <div class="info-value highlight">
+                    ₹<span th:text="${order.totalAmount}"></span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <p class="info-label">CURRENT STATUS</p>
+                <span class="status-badge"
+                      th:text="${order.status}">
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Ordered Products -->
+    <div class="detail-card">
+
+        <h4 class="section-title">
+            Ordered Products
+        </h4>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>IMAGE</th>
+                        <th>PRODUCT NAME</th>
+                        <th>PRICE</th>
+                        <th>QUANTITY</th>
+                        <th>SUBTOTAL</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="item : ${orderItems}">
+
+                        <td>
+
+                            <img th:if="${item.imageName != null}"
+                                 th:src="@{/uploads/{image}(image=${item.imageName})}"
+                                 class="product-image"
+                                 alt="Product">
+
+                            <span th:unless="${item.imageName != null}"
+                                  class="text-secondary">
+                                No Image
+                            </span>
+
+                        </td>
+
+                        <td th:text="${item.productName}"></td>
+
+                        <td>
+                            ₹<span th:text="${item.price}"></span>
+                        </td>
+
+                        <td th:text="${item.quantity}"></td>
+
+                        <td class="highlight">
+                            ₹<span th:text="${item.subtotal}"></span>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Update Order Status -->
+    <div class="detail-card">
+
+        <h4 class="section-title">
+            Update Order Status
+        </h4>
+
+        <form th:action="@{/admin/orders/update-status/{id}(id=${order.id})}"
+              method="post">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-8">
+
+                    <label class="form-label">
+                        Select Order Status
+                    </label>
+
+                    <select name="status"
+                            class="form-select"
+                            required>
+
+                        <option value="PLACED"
+                                th:selected="${order.status == 'PLACED'}">
+                            PLACED
+                        </option>
+
+                        <option value="SHIPPED"
+                                th:selected="${order.status == 'SHIPPED'}">
+                            SHIPPED
+                        </option>
+
+                        <option value="DELIVERED"
+                                th:selected="${order.status == 'DELIVERED'}">
+                            DELIVERED
+                        </option>
+
+                        <option value="CANCELLED"
+                                th:selected="${order.status == 'CANCELLED'}">
+                            CANCELLED
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <button type="submit" class="btn-update">
+                        Update Order Status
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 VELORA. All Rights Reserved.
+
+    <div style="color:#d4af37; letter-spacing:2px; margin-top:5px;">
+        YOUR WORLD. YOUR CHOICES.
+    </div>
+</footer>
+
+</body>
+</html>

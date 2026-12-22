@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VELORA | Admin Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0d0d0d;
+            --card: #191919;
+        }
+
+        body {
+            background: var(--dark);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .navbar {
+            background: #080808;
+            border-bottom: 1px solid rgba(212,175,55,0.3);
+            padding: 16px 0;
+        }
+
+        .navbar-brand {
+            color: var(--gold) !important;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #111;
+            border: none;
+            border-radius: 25px;
+            padding: 9px 20px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-gold:hover {
+            background: #fff;
+            color: #111;
+        }
+
+        .btn-outline-gold {
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 25px;
+        }
+
+        .btn-outline-gold:hover {
+            background: var(--gold);
+            color: #111;
+        }
+
+        .page-title {
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #aaa;
+        }
+
+        .dashboard-card {
+            background: var(--card);
+            border: 1px solid rgba(212,175,55,0.22);
+            border-radius: 15px;
+            padding: 25px;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .dashboard-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: rgba(212,175,55,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 18px;
+        }
+
+        .dashboard-card h6 {
+            color: #aaa;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .dashboard-card h2 {
+            color: var(--gold);
+            font-size: 30px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .dashboard-card p {
+            color: #888;
+        }
+
+        .section-card {
+            background: var(--card);
+            border: 1px solid rgba(212,175,55,0.22);
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .section-title {
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 29px;
+            font-weight: 700;
+        }
+
+        .status-box {
+            background: #101010;
+            border: 1px solid rgba(212,175,55,0.15);
+            border-radius: 12px;
+            padding: 20px 10px;
+            text-align: center;
+        }
+
+        .status-box h4 {
+            font-weight: 700;
+            font-size: 27px;
+        }
+
+        .status-box span {
+            color: #bbb;
+            font-size: 13px;
+        }
+
+        .table {
+            color: #ddd;
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #101010;
+            color: var(--gold);
+            border-bottom: 1px solid rgba(212,175,55,0.3);
+            padding: 15px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            background: var(--card);
+            color: #ddd;
+            border-color: #333;
+            padding: 15px;
+            font-size: 13px;
+        }
+
+        .table-hover tbody tr:hover td {
+            background: #242424;
+        }
+
+        .order-badge {
+            background: rgba(212,175,55,0.15);
+            color: var(--gold);
+            border: 1px solid rgba(212,175,55,0.3);
+            padding: 7px 12px;
+            border-radius: 20px;
+        }
+
+        .btn-view {
+            background: var(--gold);
+            color: #111;
+            border-radius: 20px;
+            padding: 6px 17px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-view:hover {
+            background: #fff;
+            color: #111;
+        }
+
+        footer {
+            background: #080808;
+            border-top: 1px solid rgba(212,175,55,0.2);
+            color: #888;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 576px) {
+            .page-title {
+                font-size: 34px;
+            }
+
+            .dashboard-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="container-fluid px-4">
+
+        <a class="navbar-brand" th:href="@{/admin/dashboard}">
+            ♛ VELORA ADMIN
+        </a>
+
+        <div class="d-flex gap-2">
+
+            <a th:href="@{/shop}" class="btn btn-outline-gold btn-sm">
+                Visit Shop
+            </a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn-gold btn-sm">
+                    Logout
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+</nav>
+
+<div class="container-fluid px-4 py-5">
+
+    <!-- Heading -->
+    <div class="mb-4">
+
+        <h2 class="page-title">Admin Dashboard</h2>
+
+        <p class="subtitle">
+            Welcome to VELORA management dashboard.
+            Manage your store and monitor business activity.
+        </p>
+
+    </div>
+
+    <!-- Dashboard Statistics -->
+    <div class="row g-4 mb-4">
+
+        <!-- Products -->
+        <div class="col-md-6 col-xl-3">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">📦</div>
+
+                <h6>TOTAL PRODUCTS</h6>
+
+                <h2 th:text="${totalProducts}">0</h2>
+
+                <a th:href="@{/admin/products}"
+                   class="btn btn-outline-gold btn-sm mt-3">
+                    Manage Products
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Customers -->
+        <div class="col-md-6 col-xl-3">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">👥</div>
+
+                <h6>TOTAL CUSTOMERS</h6>
+
+                <h2 th:text="${totalCustomers}">0</h2>
+
+                <p class="small mb-0 mt-3">
+                    Registered users
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Orders -->
+        <div class="col-md-6 col-xl-3">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">🛍️</div>
+
+                <h6>TOTAL ORDERS</h6>
+
+                <h2 th:text="${totalOrders}">0</h2>
+
+                <a th:href="@{/admin/orders}"
+                   class="btn btn-outline-gold btn-sm mt-3">
+                    Manage Orders
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Sales -->
+        <div class="col-md-6 col-xl-3">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">💰</div>
+
+                <h6>TOTAL SALES</h6>
+
+                <h2 style="font-size:25px;">
+                    ₹<span th:text="${#numbers.formatDecimal(totalSales, 1, 2)}"></span>
+                </h2>
+
+                <p class="small mb-0 mt-3">
+                    Excluding cancelled orders
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Order Status Summary -->
+    <div class="section-card mb-4">
+
+        <h4 class="section-title mb-4">
+            Order Status Summary
+        </h4>
+
+        <div class="row g-3">
+
+            <div class="col-md-3 col-6">
+                <div class="status-box">
+                    <h4 style="color:#f5d76e;"
+                        th:text="${placedOrders}">0</h4>
+                    <span>Placed Orders</span>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="status-box">
+                    <h4 style="color:#83caff;"
+                        th:text="${shippedOrders}">0</h4>
+                    <span>Shipped Orders</span>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="status-box">
+                    <h4 style="color:#80e0a8;"
+                        th:text="${deliveredOrders}">0</h4>
+                    <span>Delivered Orders</span>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="status-box">
+                    <h4 style="color:#ff999f;"
+                        th:text="${cancelledOrders}">0</h4>
+                    <span>Cancelled Orders</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Orders -->
+    <div class="section-card">
+
+        <h4 class="section-title mb-4">
+            Recent Orders
+        </h4>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>ORDER ID</th>
+                        <th>CUSTOMER</th>
+                        <th>EMAIL</th>
+                        <th>AMOUNT</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="order : ${recentOrders}">
+
+                        <td th:text="'#' + ${order.id}"></td>
+
+                        <td th:text="${order.customerName}"></td>
+
+                        <td th:text="${order.customerEmail}"></td>
+
+                        <td style="color:#d4af37; font-weight:600;">
+                            ₹<span th:text="${order.totalAmount}"></span>
+                        </td>
+
+                        <td>
+                            <span class="order-badge"
+                                  th:text="${order.status}">
+                            </span>
+                        </td>
+
+                        <td>
+                            <a th:href="@{/admin/orders/view/{id}(id=${order.id})}"
+                               class="btn-view">
+                                View
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(recentOrders)}">
+
+                        <td colspan="6"
+                            class="text-center py-4"
+                            style="color:#999;">
+                            No orders available.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 VELORA. All Rights Reserved.
+    <div style="color:#d4af37; letter-spacing:2px; margin-top:5px;">
+        YOUR WORLD. YOUR CHOICES.
+    </div>
+</footer>
+
+</body>
+</html>
